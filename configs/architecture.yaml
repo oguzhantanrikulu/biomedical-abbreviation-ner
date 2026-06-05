@@ -1,0 +1,13 @@
+crf_feature_mode: rich
+linear_svc:
+  max_iter: 8000
+  class_weight: balanced
+bilstm:
+  embedding_dim: 128
+  hidden_dim: 128
+  dropout: 0.35
+  batch_size: 32
+  epochs: 10
+  learning_rate: 0.001
+  patience: 3
+

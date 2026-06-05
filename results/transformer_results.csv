@@ -1,0 +1,3 @@
+precision,recall,micro_f1,ac_f1,lf_f1,weighted_f1,token_accuracy,experiment_group,system,model_type,feature_setup,optimiser,notes,source,train_seconds
+0.7656565656565657,0.8889757623143081,0.8227206946454414,0.8809523809523809,0.7324723247232473,0.9378983125659808,0.9366286438529785,transformer_baselines,bert,bert-base-cased,token_classification,adamw,full_run,rerun,126.066
+0.821673525377229,0.9366692728694292,0.8754110339788088,0.899761336515513,0.8369462770970783,0.9477089768611068,0.9464755776542849,transformer_baselines,roberta,roberta-base,token_classification,adamw,full_run,rerun,141.058

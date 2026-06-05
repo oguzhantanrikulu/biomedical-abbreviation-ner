@@ -1,0 +1,112 @@
+system,gold_tag,pred_tag,count
+CRF-basic,O,O,7074
+CRF-basic,I-LF,I-LF,798
+CRF-basic,B-AC,B-AC,683
+CRF-basic,O,I-LF,427
+CRF-basic,I-LF,O,394
+CRF-basic,B-LF,B-LF,244
+CRF-basic,B-LF,O,202
+CRF-basic,O,B-AC,125
+CRF-basic,O,B-LF,125
+CRF-basic,B-AC,O,106
+CRF-basic,B-LF,I-LF,29
+CRF-basic,I-LF,B-LF,27
+CRF-basic,I-LF,B-AC,8
+CRF-basic,B-LF,B-AC,7
+CRF-basic,B-AC,I-LF,6
+CRF-basic,B-AC,B-LF,2
+CRF-rich,O,O,7338
+CRF-rich,I-LF,I-LF,921
+CRF-rich,B-AC,B-AC,698
+CRF-rich,B-LF,B-LF,328
+CRF-rich,I-LF,O,285
+CRF-rich,O,I-LF,207
+CRF-rich,B-LF,O,128
+CRF-rich,O,B-AC,119
+CRF-rich,B-AC,O,89
+CRF-rich,O,B-LF,87
+CRF-rich,B-LF,I-LF,20
+CRF-rich,I-LF,B-LF,14
+CRF-rich,I-LF,B-AC,7
+CRF-rich,B-AC,I-LF,6
+CRF-rich,B-LF,B-AC,6
+CRF-rich,B-AC,B-LF,4
+System A-CRF + rich features,O,O,7338
+System A-CRF + rich features,I-LF,I-LF,921
+System A-CRF + rich features,B-AC,B-AC,698
+System A-CRF + rich features,B-LF,B-LF,328
+System A-CRF + rich features,I-LF,O,285
+System A-CRF + rich features,O,I-LF,207
+System A-CRF + rich features,B-LF,O,128
+System A-CRF + rich features,O,B-AC,119
+System A-CRF + rich features,B-AC,O,89
+System A-CRF + rich features,O,B-LF,87
+System A-CRF + rich features,B-LF,I-LF,20
+System A-CRF + rich features,I-LF,B-LF,14
+System A-CRF + rich features,I-LF,B-AC,7
+System A-CRF + rich features,B-AC,I-LF,6
+System A-CRF + rich features,B-LF,B-AC,6
+System A-CRF + rich features,B-AC,B-LF,4
+System B-Linear-SVC,O,O,7172
+System B-Linear-SVC,I-LF,I-LF,876
+System B-Linear-SVC,B-AC,B-AC,696
+System B-Linear-SVC,I-LF,O,321
+System B-Linear-SVC,O,I-LF,318
+System B-Linear-SVC,B-LF,B-LF,284
+System B-Linear-SVC,B-LF,O,165
+System B-Linear-SVC,O,B-LF,141
+System B-Linear-SVC,O,B-AC,120
+System B-Linear-SVC,B-AC,O,84
+System B-Linear-SVC,B-LF,I-LF,23
+System B-Linear-SVC,I-LF,B-AC,16
+System B-Linear-SVC,I-LF,B-LF,14
+System B-Linear-SVC,B-AC,I-LF,11
+System B-Linear-SVC,B-LF,B-AC,10
+System B-Linear-SVC,B-AC,B-LF,6
+System C-BiLSTM,O,O,7263
+System C-BiLSTM,I-LF,I-LF,979
+System C-BiLSTM,B-AC,B-AC,518
+System C-BiLSTM,B-LF,B-LF,315
+System C-BiLSTM,O,I-LF,267
+System C-BiLSTM,B-AC,O,250
+System C-BiLSTM,I-LF,O,221
+System C-BiLSTM,O,B-AC,115
+System C-BiLSTM,B-LF,O,112
+System C-BiLSTM,O,B-LF,106
+System C-BiLSTM,B-LF,I-LF,50
+System C-BiLSTM,I-LF,B-LF,22
+System C-BiLSTM,B-AC,B-LF,15
+System C-BiLSTM,B-AC,I-LF,14
+System C-BiLSTM,B-LF,B-AC,5
+System C-BiLSTM,I-LF,B-AC,5
+bert,O,O,7301
+bert,I-LF,I-LF,1138
+bert,B-AC,B-AC,740
+bert,B-LF,B-LF,428
+bert,O,I-LF,228
+bert,O,B-AC,137
+bert,O,B-LF,85
+bert,I-LF,O,69
+bert,B-AC,O,54
+bert,B-LF,O,37
+bert,I-LF,B-LF,19
+bert,B-LF,I-LF,12
+bert,B-LF,B-AC,5
+bert,B-AC,B-LF,2
+bert,B-AC,I-LF,1
+bert,I-LF,B-AC,1
+roberta,O,O,7315
+roberta,I-LF,I-LF,1180
+roberta,B-AC,B-AC,754
+roberta,B-LF,B-LF,459
+roberta,O,I-LF,222
+roberta,O,B-AC,121
+roberta,O,B-LF,93
+roberta,B-AC,O,41
+roberta,I-LF,O,34
+roberta,B-LF,O,15
+roberta,I-LF,B-LF,12
+roberta,B-LF,I-LF,5
+roberta,B-LF,B-AC,3
+roberta,B-AC,I-LF,2
+roberta,I-LF,B-AC,1

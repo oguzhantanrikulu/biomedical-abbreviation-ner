@@ -1,0 +1,50 @@
+system,error_type,count,source
+CRF-basic,false_long_form_continuations,427,rerun
+CRF-basic,missed_long_form_continuations,394,rerun
+CRF-basic,missed_long_form_starts,202,rerun
+CRF-basic,false_abbreviation_predictions,125,rerun
+CRF-basic,missed_abbreviations,106,rerun
+CRF-basic,boundary_errors,56,rerun
+CRF-basic,wrong_entity_type_confusions,23,rerun
+CRF-rich,missed_long_form_continuations,285,rerun
+CRF-rich,false_long_form_continuations,207,rerun
+CRF-rich,missed_long_form_starts,128,rerun
+CRF-rich,false_abbreviation_predictions,119,rerun
+CRF-rich,missed_abbreviations,89,rerun
+CRF-rich,boundary_errors,34,rerun
+CRF-rich,wrong_entity_type_confusions,23,rerun
+System A-CRF + rich features,missed_long_form_continuations,285,rerun
+System A-CRF + rich features,false_long_form_continuations,207,rerun
+System A-CRF + rich features,missed_long_form_starts,128,rerun
+System A-CRF + rich features,false_abbreviation_predictions,119,rerun
+System A-CRF + rich features,missed_abbreviations,89,rerun
+System A-CRF + rich features,boundary_errors,34,rerun
+System A-CRF + rich features,wrong_entity_type_confusions,23,rerun
+System B-Linear-SVC,missed_long_form_continuations,321,rerun
+System B-Linear-SVC,false_long_form_continuations,318,rerun
+System B-Linear-SVC,missed_long_form_starts,165,rerun
+System B-Linear-SVC,false_abbreviation_predictions,120,rerun
+System B-Linear-SVC,missed_abbreviations,84,rerun
+System B-Linear-SVC,wrong_entity_type_confusions,43,rerun
+System B-Linear-SVC,boundary_errors,37,rerun
+System C-BiLSTM,false_long_form_continuations,267,rerun
+System C-BiLSTM,missed_abbreviations,250,rerun
+System C-BiLSTM,missed_long_form_continuations,221,rerun
+System C-BiLSTM,false_abbreviation_predictions,115,rerun
+System C-BiLSTM,missed_long_form_starts,112,rerun
+System C-BiLSTM,boundary_errors,72,rerun
+System C-BiLSTM,wrong_entity_type_confusions,39,rerun
+bert,false_long_form_continuations,228,rerun
+bert,false_abbreviation_predictions,137,rerun
+bert,missed_long_form_continuations,69,rerun
+bert,missed_abbreviations,54,rerun
+bert,missed_long_form_starts,37,rerun
+bert,boundary_errors,31,rerun
+bert,wrong_entity_type_confusions,9,rerun
+roberta,false_long_form_continuations,222,rerun
+roberta,false_abbreviation_predictions,121,rerun
+roberta,missed_abbreviations,41,rerun
+roberta,missed_long_form_continuations,34,rerun
+roberta,boundary_errors,17,rerun
+roberta,missed_long_form_starts,15,rerun
+roberta,wrong_entity_type_confusions,6,rerun
