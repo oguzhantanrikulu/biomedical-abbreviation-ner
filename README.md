@@ -134,10 +134,4 @@ The convenience pipeline `python scripts/run_all.py` can regenerate local ignore
 
 - Token-weighted F1 is inflated by the dominant `O` class, so entity-level `micro_f1` is the more important comparison metric.
 - A split-overlap audit found a small number of exact duplicate/overlap artefacts in the public dataset: 10 duplicate train rows, 2 train-test exact overlaps, and 1 train-validation exact overlap. The repository reports original-split results for comparability and documents this in `docs/dataset_quality.md`.
-- Transformer baseline and optimizer experiments are kept separate on purpose. They are different clean runs and should not be merged into a single narrative number.
 - The optional biomedical-domain transformer extension is not included in the main rerun table.
-- Legacy report values are archived for transparency, but the repo treats rerun outputs as the source of truth.
-
-## Provenance
-
-See [`docs/provenance.md`](docs/provenance.md) for the cleaning policy and [`REPO_AUDIT.md`](REPO_AUDIT.md) for what was kept, removed, corrected, and rerun.
