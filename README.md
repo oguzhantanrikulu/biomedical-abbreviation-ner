@@ -73,7 +73,6 @@ Outputs:
 ```text
 biomedical-abbreviation-ner/
 ├── app/
-├── archive/
 ├── configs/
 ├── docs/
 ├── results/
@@ -135,3 +134,7 @@ The convenience pipeline `python scripts/run_all.py` can regenerate local ignore
 - Token-weighted F1 is inflated by the dominant `O` class, so entity-level `micro_f1` is the more important comparison metric.
 - A split-overlap audit found a small number of exact duplicate/overlap artefacts in the public dataset: 10 duplicate train rows, 2 train-test exact overlaps, and 1 train-validation exact overlap. The repository reports original-split results for comparability and documents this in `docs/dataset_quality.md`.
 - The optional biomedical-domain transformer extension is not included in the main rerun table.
+
+## License
+
+Code is released under the [MIT License](LICENSE). The PLOD-CW-25 dataset is distributed separately by its authors on Hugging Face and is not included here.
