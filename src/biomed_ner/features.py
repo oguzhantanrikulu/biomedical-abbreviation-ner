@@ -77,6 +77,8 @@ def featurize_sentence(
 ) -> List[Dict[str, object]]:
     if len(tokens) != len(pos_tags):
         raise ValueError("Token and POS-tag lengths differ.")
+    if feature_mode not in {"basic", "rich"}:
+        raise ValueError("feature_mode must be basic or rich.")
     feature_fn = rich_token_features if feature_mode == "rich" else basic_token_features
     return [feature_fn(tokens, pos_tags, idx) for idx in range(len(tokens))]
 
