@@ -2,7 +2,7 @@
 
 Reproducible benchmarks for token-level detection of biomedical abbreviations and their long forms on [`surrey-nlp/PLOD-CW-25`](https://huggingface.co/datasets/surrey-nlp/PLOD-CW-25).
 
-This repository is a cleaned technical implementation derived from an academic NLP project. The maintained workflow is script-based, reproducible, and centered on newly rerun results rather than legacy notebook/report claims.
+This repository is a cleaned technical implementation derived from an academic NLP project. The maintained workflow is script-based. Versioned result tables preserve the published rerun record; new runs are isolated under `runs/` and do not replace that record automatically.
 
 This repo exists to provide a clean, inspectable benchmark for biomedical abbreviation and long-form detection with corrected label semantics, reproducible reruns, and explicit dataset-quality disclosure.
 
@@ -29,9 +29,9 @@ The split-overlap audit is documented in [`docs/dataset_quality.md`](docs/datase
 - Transformer token classification with BERT and RoBERTa
 - Optimizer comparisons for CRF and transformer reruns
 
-## Key Rerun Results
+## Archived Rerun Results
 
-The main benchmark table below uses newly rerun, traceable outputs. `micro_f1` is entity-level `seqeval` F1. `weighted_f1` is token-level weighted F1.
+The table below transcribes the versioned rerun outputs. It is not a claim that all models were retrained in the latest maintenance pass. `micro_f1` is entity-level `seqeval` F1. `weighted_f1` is token-level weighted F1.
 
 | Experiment | System | micro_f1 | weighted_f1 |
 | --- | --- | ---: | ---: |
@@ -49,7 +49,7 @@ Best entity-level rerun: RoBERTa with AdamW in the optimizer comparison (`micro_
 
 Best lightweight/interpretable rerun: CRF with rich features (`micro_f1=0.802`, `weighted_f1=0.904`).
 
-Best speed/quality trade-off in this repo: the rich-feature CRF. It trains in seconds on CPU and stays materially competitive with heavier systems.
+The rich-feature CRF provides an inspectable CPU baseline. Speed comparisons depend on hardware and workload; archived training times are recorded alongside the metrics.
 
 Full result tables are in [`results/results_summary.csv`](results/results_summary.csv) and explained in [`docs/results.md`](docs/results.md).
 
@@ -81,57 +81,56 @@ biomedical-abbreviation-ner/
 └── src/biomed_ner/
 ```
 
-## How To Run
+## Run and verify
 
-Install the package:
+Python 3.12 is used by the lightweight checks. From the repository root:
 
 ```bash
-python -m pip install -e .
+python -m venv .venv
+# Activate the environment for your shell.
+python -m pip install -r requirements-checks.txt
+python -m unittest discover -s tests -v
+python scripts/run_all.py --classical-only --smoke-test --dry-run
+python scripts/run_all.py --classical-only --smoke-test --output-root runs/first-smoke
 ```
 
-Install the optional demo dependency:
+The checks need no GPU, dataset download or paid service. The actual smoke pipeline downloads the public PLOD dataset and runs small CRF experiments on CPU. A smoke score is an interface check, not a benchmark result. `--classical-only` excludes BiLSTM and transformer training.
+
+For all model families, install `python -m pip install -e .` and run `python scripts/run_all.py --output-root runs/full-comparison`. Transformer training normally requires CUDA; `--allow-cpu` explicitly permits slower execution. Dependencies are version-constrained but not yet a fully locked research environment.
+
+### Output isolation
+
+Every standalone script defaults to a fresh `runs/<mode>-<time>-<id>/` directory. The pipeline propagates one shared directory to all children. Versioned `results/` and `docs/` are reference artefacts. To run individual steps on the same experiment, pass the **same** `--output-root` every time:
+
+```bash
+python scripts/run_crf_experiment.py --save-models --output-root runs/crf-study
+python scripts/run_error_analysis.py --output-root runs/crf-study
+python scripts/build_results_tables.py --output-root runs/crf-study
+python scripts/audit_dataset_overlap.py --output-root runs/overlap-audit
+python scripts/run_decontaminated_sensitivity.py --output-root runs/decontaminated
+```
+
+The decontaminated sensitivity command includes RoBERTa and is not a lightweight smoke check. A deliberately reused run directory may replace that run's files; choose a new name for a distinct experiment. Prediction CSVs contain dataset tokens and remain ignored, as do checkpoints and local model files.
+
+### Optional feature-inspection demo
 
 ```bash
 python -m pip install -e ".[demo]"
-```
-
-Run the main analyses:
-
-```bash
-python scripts/run_dataset_analysis.py
-python scripts/audit_dataset_overlap.py
-python scripts/run_crf_experiment.py --save-models
-python scripts/run_architecture_experiment.py
-python scripts/run_crf_optimizer_experiment.py
-python scripts/run_transformer_experiment.py --models bert roberta
-python scripts/run_transformer_optimizer_experiment.py --runs bert:adamw bert:adafactor roberta:adamw roberta:sgd
-python scripts/run_error_analysis.py --predictions results/predictions/crf_basic_predictions.csv results/predictions/crf_rich_predictions.csv results/predictions/system_a_crf_plus_rich_features.csv results/predictions/system_b_linear_svc.csv results/predictions/system_c_bilstm.csv results/predictions/transformer_bert.csv results/predictions/transformer_roberta.csv
-python scripts/build_results_tables.py
-```
-
-Use `--smoke-test` on the experiment scripts for a short validation run.
-
-Prediction CSVs referenced below are generated locally by the experiment scripts and are intentionally git-ignored because they contain token-level dataset content.
-
-Optional sensitivity analysis:
-
-```bash
-python scripts/run_decontaminated_sensitivity.py
-```
-
-Launch the optional demo:
-
-```bash
-python scripts/run_crf_experiment.py --feature-modes rich --save-models
+python scripts/run_crf_experiment.py --feature-modes rich --save-models --output-root runs/demo
 python app/gradio_app.py
 ```
 
-The convenience pipeline `python scripts/run_all.py` can regenerate local ignored artefacts such as prediction CSVs during a full rerun. A full run may require meaningful GPU time for transformer experiments.
+The CRF was trained with dataset POS tags. The demo therefore requires whitespace-tokenized text **and one matching POS tag per token**. It does not silently substitute `X` tags or present benchmark scores as raw-text deployment quality. An automated tokenizer/POS pipeline needs a separate end-to-end evaluation before that claim is defensible. Only token counts, predicted labels and timing are logged; input text is not logged.
 
-`python scripts/run_all.py --smoke-test` is intended for interface validation only and may overwrite local result CSVs with smoke-test outputs.
+Set `BIOMED_NER_MODEL_PATH` for an alternative trusted local `joblib` model. Never load an untrusted pickle/joblib file. The demo has not been deployed as a public service.
+
+See [evaluation protocol](docs/evaluation_protocol.md) and [licensing status](LICENSE_STATUS.md).
 
 ## Limitations
 
 - Token-weighted F1 is inflated by the dominant `O` class, so entity-level `micro_f1` is the more important comparison metric.
 - A split-overlap audit found a small number of exact duplicate/overlap artefacts in the public dataset: 10 duplicate train rows, 2 train-test exact overlaps, and 1 train-validation exact overlap. The repository reports original-split results for comparability and documents this in `docs/dataset_quality.md`.
 - The optional biomedical-domain transformer extension is not included in the main rerun table.
+
+- The published decontaminated sensitivity table is already present; it must not be described as an unperformed plan. It is not a substitute for document/family-level independence or repeated-seed uncertainty.
+- The older `0.9501 F1` claim has no established run/metric mapping here. Use the named entity-level results above instead.
