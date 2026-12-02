@@ -20,3 +20,7 @@ results/dataset_overlap_examples.csv
 *.pt
 *.pkl
 *.joblib
+
+# Isolated local reruns and environments
+runs/
+.venv/

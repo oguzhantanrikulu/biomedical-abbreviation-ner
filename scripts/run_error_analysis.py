@@ -9,12 +9,14 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from biomed_ner.run_paths import OUTPUT_ROOT, add_output_argument, prepare_output_root
+
 from biomed_ner.metrics import confusion_pairs, summarize_error_taxonomy
 from biomed_ner.utils import configure_logging, save_dataframe
 
 
 def discover_prediction_files() -> list[Path]:
-    return sorted((ROOT / "results" / "predictions").glob("*.csv"))
+    return sorted((OUTPUT_ROOT / "results" / "predictions").glob("*.csv"))
 
 
 def build_parser():
@@ -27,12 +29,14 @@ def build_parser():
         help="Prediction CSV files. If omitted, the script auto-discovers CSV files under results/predictions/.",
     )
     parser.add_argument("--write-doc", action="store_true")
+    add_output_argument(parser)
     return parser
 
 
 def main():
     args = build_parser().parse_args()
-    logger = configure_logging("error_analysis", ROOT / "results" / "logs" / "error_analysis.log")
+    prepare_output_root(OUTPUT_ROOT)
+    logger = configure_logging("error_analysis", OUTPUT_ROOT / "results" / "logs" / "error_analysis.log")
 
     if args.predictions:
         prediction_paths = args.predictions
@@ -50,8 +54,8 @@ def main():
     predictions = pd.concat(frames, ignore_index=True)
     summary = summarize_error_taxonomy(predictions)
     summary["source"] = source
-    save_dataframe(summary, ROOT / "results" / "error_analysis_summary.csv")
-    save_dataframe(confusion_pairs(predictions), ROOT / "results" / "error_confusion_pairs.csv")
+    save_dataframe(summary, OUTPUT_ROOT / "results" / "error_analysis_summary.csv")
+    save_dataframe(confusion_pairs(predictions), OUTPUT_ROOT / "results" / "error_confusion_pairs.csv")
 
     if args.write_doc:
         doc = f"""# Error Analysis
@@ -68,7 +72,7 @@ This analysis uses the corrected biomedical abbreviation taxonomy:
 - boundary errors: `B-LF <-> I-LF`
 - wrong entity-type confusions: `B-AC <-> B-LF/I-LF`
 """
-        (ROOT / "docs" / "error_analysis.md").write_text(doc, encoding="utf-8")
+        (OUTPUT_ROOT / "docs" / "error_analysis.md").write_text(doc, encoding="utf-8")
     logger.info("Saved error analysis summary from %s source using %d prediction files", source, len(prediction_paths))
 
 

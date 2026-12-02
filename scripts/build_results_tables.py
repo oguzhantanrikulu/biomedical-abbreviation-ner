@@ -9,6 +9,8 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from biomed_ner.run_paths import OUTPUT_ROOT, add_output_argument, prepare_output_root
+
 from biomed_ner.utils import configure_logging, save_dataframe
 
 
@@ -38,20 +40,22 @@ def build_parser():
         nargs="*",
         type=Path,
         default=[
-            ROOT / "results" / "crf_results.csv",
-            ROOT / "results" / "architecture_results.csv",
-            ROOT / "results" / "transformer_results.csv",
-            ROOT / "results" / "optimizer_results.csv",
-            ROOT / "results" / "crf_optimizer_results.csv",
+            OUTPUT_ROOT / "results" / "crf_results.csv",
+            OUTPUT_ROOT / "results" / "architecture_results.csv",
+            OUTPUT_ROOT / "results" / "transformer_results.csv",
+            OUTPUT_ROOT / "results" / "optimizer_results.csv",
+            OUTPUT_ROOT / "results" / "crf_optimizer_results.csv",
         ],
     )
-    parser.add_argument("--output", type=Path, default=ROOT / "results" / "results_summary.csv")
+    parser.add_argument("--output", type=Path, default=OUTPUT_ROOT / "results" / "results_summary.csv")
+    add_output_argument(parser)
     return parser
 
 
 def main():
     args = build_parser().parse_args()
-    logger = configure_logging("build_results_tables", ROOT / "results" / "logs" / "build_results_tables.log")
+    prepare_output_root(OUTPUT_ROOT)
+    logger = configure_logging("build_results_tables", OUTPUT_ROOT / "results" / "logs" / "build_results_tables.log")
     frames = []
     for path in args.inputs:
         if path.exists():

@@ -7,6 +7,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from biomed_ner.run_paths import OUTPUT_ROOT, add_output_argument, prepare_output_root
+
 from biomed_ner.data import audit_dataset_overlap, load_plod_dataset
 from biomed_ner.utils import configure_logging, save_dataframe
 
@@ -17,19 +19,21 @@ def build_parser():
     parser.add_argument(
         "--output-summary",
         type=Path,
-        default=ROOT / "results" / "dataset_overlap_audit.csv",
+        default=OUTPUT_ROOT / "results" / "dataset_overlap_audit.csv",
     )
     parser.add_argument(
         "--output-examples",
         type=Path,
-        default=ROOT / "results" / "dataset_overlap_examples.csv",
+        default=OUTPUT_ROOT / "results" / "dataset_overlap_examples.csv",
     )
+    add_output_argument(parser)
     return parser
 
 
 def main():
     args = build_parser().parse_args()
-    logger = configure_logging("audit_dataset_overlap", ROOT / "results" / "logs" / "audit_dataset_overlap.log")
+    prepare_output_root(OUTPUT_ROOT)
+    logger = configure_logging("audit_dataset_overlap", OUTPUT_ROOT / "results" / "logs" / "audit_dataset_overlap.log")
     dataset = load_plod_dataset(cache_dir=args.cache_dir)
     summary_df, examples_df = audit_dataset_overlap(dataset)
     save_dataframe(summary_df, args.output_summary)

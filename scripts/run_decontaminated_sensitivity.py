@@ -11,6 +11,8 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from biomed_ner.run_paths import OUTPUT_ROOT, add_output_argument, prepare_output_root
+
 from biomed_ner.data import dataset_to_sentence_map, decontaminate_train_sentences, load_plod_dataset
 from biomed_ner.metrics import (
     build_prediction_dataframe,
@@ -31,14 +33,16 @@ def build_parser():
     parser.add_argument("--smoke-test", action="store_true")
     parser.add_argument("--allow-cpu", action="store_true")
     parser.add_argument("--keep-checkpoints", action="store_true")
+    add_output_argument(parser)
     return parser
 
 
 def main():
     args = build_parser().parse_args()
+    prepare_output_root(OUTPUT_ROOT)
     logger = configure_logging(
         "decontaminated_sensitivity",
-        ROOT / "results" / "logs" / "decontaminated_sensitivity.log",
+        OUTPUT_ROOT / "results" / "logs" / "decontaminated_sensitivity.log",
     )
     set_seed(args.seed)
     dataset = load_plod_dataset(cache_dir=args.cache_dir)
@@ -70,7 +74,7 @@ def main():
     results.append(crf_metrics)
     save_dataframe(
         build_prediction_dataframe(cleaned_map["test"], crf_predictions, system_name="CRF-rich-decontaminated"),
-        ROOT / "results" / "predictions" / "crf_rich_decontaminated_predictions.csv",
+        OUTPUT_ROOT / "results" / "predictions" / "crf_rich_decontaminated_predictions.csv",
     )
     logger.info("CRF-rich decontaminated weighted_f1=%.4f", crf_metrics["weighted_f1"])
 
@@ -87,7 +91,7 @@ def main():
         fp16=torch.cuda.is_available(),
         require_cuda=not args.allow_cpu,
     )
-    checkpoint_dir = ROOT / "results" / "checkpoints" / "decontaminated_roberta"
+    checkpoint_dir = OUTPUT_ROOT / "results" / "checkpoints" / "decontaminated_roberta"
     with timer() as train_timer:
         trainer, tokenizer = train_transformer(
             cleaned_map["train"],
@@ -122,13 +126,13 @@ def main():
     results.append(roberta_metrics)
     save_dataframe(
         build_prediction_dataframe(cleaned_map["test"], roberta_predictions, system_name="roberta-decontaminated"),
-        ROOT / "results" / "predictions" / "transformer_roberta_decontaminated.csv",
+        OUTPUT_ROOT / "results" / "predictions" / "transformer_roberta_decontaminated.csv",
     )
     logger.info("RoBERTa decontaminated weighted_f1=%.4f", roberta_metrics["weighted_f1"])
 
     results_df = pd.DataFrame(results)
-    save_dataframe(results_df, ROOT / "results" / "decontaminated_results.csv")
-    save_json(metadata, ROOT / "results" / "logs" / "decontaminated_train_metadata.json")
+    save_dataframe(results_df, OUTPUT_ROOT / "results" / "decontaminated_results.csv")
+    save_json(metadata, OUTPUT_ROOT / "results" / "logs" / "decontaminated_train_metadata.json")
 
     if checkpoint_dir.exists() and not args.keep_checkpoints:
         shutil.rmtree(checkpoint_dir)

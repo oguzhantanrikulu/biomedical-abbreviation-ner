@@ -10,6 +10,8 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from biomed_ner.run_paths import OUTPUT_ROOT, add_output_argument, prepare_output_root
+
 from biomed_ner.data import dataset_to_sentence_map, load_plod_dataset
 from biomed_ner.metrics import build_prediction_dataframe, compute_entity_metrics, compute_token_metrics, merge_metric_dicts
 from biomed_ner.models.bilstm import BiLSTMConfig, predict_bilstm, train_bilstm
@@ -31,12 +33,14 @@ def build_parser():
     parser.add_argument("--cache-dir", type=str, default=None)
     parser.add_argument("--smoke-test", action="store_true")
     parser.add_argument("--write-doc", action="store_true")
+    add_output_argument(parser)
     return parser
 
 
 def main():
     args = build_parser().parse_args()
-    logger = configure_logging("architecture_experiment", ROOT / "results" / "logs" / "architecture_experiment.log")
+    prepare_output_root(OUTPUT_ROOT)
+    logger = configure_logging("architecture_experiment", OUTPUT_ROOT / "results" / "logs" / "architecture_experiment.log")
     set_seed(args.seed)
     dataset = load_plod_dataset(cache_dir=args.cache_dir)
     sentence_map = dataset_to_sentence_map(dataset, smoke_test=args.smoke_test)
@@ -91,7 +95,7 @@ def main():
         batch_size=bilstm_config.batch_size,
         device_name=device,
     )
-    save_json(history, ROOT / "results" / "logs" / "bilstm_history.json")
+    save_json(history, OUTPUT_ROOT / "results" / "logs" / "bilstm_history.json")
     systems.append(
         {
             "system_id": "System C",
@@ -130,12 +134,12 @@ def main():
         prediction_frames.append(pred_df)
         save_dataframe(
             pred_df,
-            ROOT / "results" / "predictions" / f"{slugify(system_id)}_{slugify(system_name)}.csv",
+            OUTPUT_ROOT / "results" / "predictions" / f"{slugify(system_id)}_{slugify(system_name)}.csv",
         )
         logger.info("%s %s weighted_f1=%.4f", system_id, system_name, metrics["weighted_f1"])
 
-    save_dataframe(pd.DataFrame(results), ROOT / "results" / "architecture_results.csv")
-    save_dataframe(pd.concat(prediction_frames, ignore_index=True), ROOT / "results" / "architecture_predictions.csv")
+    save_dataframe(pd.DataFrame(results), OUTPUT_ROOT / "results" / "architecture_results.csv")
+    save_dataframe(pd.concat(prediction_frames, ignore_index=True), OUTPUT_ROOT / "results" / "architecture_predictions.csv")
 
     if args.write_doc:
         doc = """# Architecture Comparison
@@ -146,7 +150,7 @@ Systems are named consistently throughout the cleaned repository:
 - System B: Linear-SVC
 - System C: BiLSTM
 """
-        (ROOT / "docs" / "architecture_comparison.md").write_text(doc, encoding="utf-8")
+        (OUTPUT_ROOT / "docs" / "architecture_comparison.md").write_text(doc, encoding="utf-8")
 
 
 if __name__ == "__main__":
